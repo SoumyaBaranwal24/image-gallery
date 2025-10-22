@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Image Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            background: #f0f0f0;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            padding: 32px;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        
+        .gallery2,
+        .gallery3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            padding: 32px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            height:fit-content;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+        }
+
+        @media (max-width: 600px) {
+            .gallery2,
+            .gallery3,
+            .gallery {
+                padding: 8px;
+                gap: 10px;
+            }
+        }
+        /* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+}
+.lightbox.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.lightbox-img {
+    max-width: 90%;
+    max-height: 80%;
+}
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    color: white;
+    font-size: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.prev { left: 20px; }
+.next { right: 20px; }
+
+
+    </style>
+</head>
+
+<body>
+    <div class="gallery">
+        <div class="gallery-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfE2rhOCvUxi6BEeRPqz0_O3oEhD3_rGqPeFJOOFDHtS4_-f9gZnw6pQofT1fAQvMXNR8&usqp=CAU"
+                alt="Image 1">
+        </div>
+        <div class="gallery-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdYDwuBXFsWuo-P2Mh5vJoEV6JBd6nd768v8yMI4FrjOKAanhQtURUYbHrvMFgn1OLnqA&usqp=CAU"
+                alt="Image 2">
+        </div>
+        <div class="gallery-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSYAVO9xED6s6oIEwiGkbJtnplOrPaNuI1T3xTzNyRqz2XK782vfiNA_IrkR4NS_km1IY&usqp=CAU"
+                alt="Image 3">
+        </div>
+    </div>
+    <div class="gallery2">
+    <div class="gallery-item">
+        <img src="https://www.abes.ac.in/assets/2.jpg" alt="Image 4">
+    </div>
+    <div class="gallery-item">
+        <img src="https://i.ytimg.com/vi/3TpmQxhwYlg/maxresdefault.jpg" alt="Image 5">
+    </div>
+    </div>
+    <div class="gallery3">
+        <div class="gallery-item">
+            <img src="https://www.abes.ac.in/assets/HomePage/2%20About%20ABES.jpg" alt="Image 6">
+        </div>
+        <div class="gallery-item">
+            <img src="https://www.firmstaffing.ca/wp-content/uploads/2024/11/Mentorship-2.jpeg" alt="Image 7">
+        </div>
+        <div class="gallery-item">
+            <img src="https://education.indianexpress.com/_next/image?url=https:%2F%2Feducation.indianexpress.com%2Fstorage%2Fimages%2Fabes-engineering-collegelogo_1709190357.jpg&w=256&q=75"
+                alt="Image 8">
+        </div>
+        <div class="gallery-item">
+            <img src="https://jobs.giftabled.org/wp-content/uploads/2024/06/mentoring-program-CIS-university.jpeg" alt="Image 9">
+        </div>
+        <div class="gallery-item">
+            <img src="https://www.currentcrime.com/wp-content/uploads/2025/01/1737910835_798_photo" alt="Image 10">
+        </div>
+    </div>
+    
+
+<div class="lightbox" id="lightbox">
+    <span class="close" id="close">&times;</span>
+    <img class="lightbox-img" id="lightboxImg">
+    <button class="prev" id="prev">&#10094;</button>
+    <button class="next" id="next">&#10095;</button>
+</div>
+<script>
+    const images = document.querySelectorAll('.gallery-item img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const close = document.getElementById('close');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    let currentIndex = 0;
+
+    images.forEach((img, index) => {
+        img.onclick = () => {
+            lightbox.classList.add('show');
+            lightboxImg.src = img.src;
+            currentIndex = index;
+        };
+    });
+
+    close.onclick = () => lightbox.classList.remove('show');
+    
+    next.onclick = () => {
+        currentIndex = (currentIndex + 1) % images.length;
+        lightboxImg.src = images[currentIndex].src;
+    };
+    
+    prev.onclick = () => {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        lightboxImg.src = images[currentIndex].src;
+    };
+</script>
+
+</body>
+
+</html>
